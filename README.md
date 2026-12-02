@@ -14,7 +14,15 @@ A MERN tour-booking application with customer reservations and role-protected st
 
 Online payments, email delivery and password recovery are not implemented. This application reserves seats and does not collect card details.
 
-## Requirements
+## Independent project configuration
+
+Verification on **2 December 2026**: 91 (49 API/database + 42 React) tests pass, production build passes, and [cross-project isolation checks](docs/project-isolation-results.json) pass on a disposable replica set. Read-only live Atlas checks confirmed the expected database and collections; existing data was preserved.
+
+WanderWays always selects the `wanderways` database, even if a connection string accidentally names another database. Its collections are `users`, `tours` and `bookings`. A collection named `users` in a different database is separate data, not a shared table. Keep the Atlas user restricted to `readWrite` on `wanderways` and keep this project's JWT secret private and unique.
+
+Local API: `http://127.0.0.1:5000`; frontend: `http://127.0.0.1:5174`; session cookie: `wanderways_token`. Install and run from this repository with `npm ci` and `npm run dev`. No other project or application server must be running. Sharing an Atlas cluster shares infrastructure availability, not application accounts or collections; a dedicated cluster is needed for independent infrastructure availability.
+
+### Runtime requirements
 
 Node.js 20.19+ or 22.12+, npm and MongoDB Atlas or a MongoDB replica set. Standalone MongoDB cannot execute booking transactions.
 
