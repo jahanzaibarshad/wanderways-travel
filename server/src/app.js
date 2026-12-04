@@ -20,6 +20,7 @@ export function createApp({
     (production ? '' : 'http://127.0.0.1:5174'),
   clientDirectory = resolve(dirname(fileURLToPath(import.meta.url)), '../../client/dist'),
   trustProxy = process.env.TRUST_PROXY || '0',
+  frontend = production,
 } = {}) {
   const app = express();
   if (!/^\d+$/.test(String(trustProxy)) || Number(trustProxy) > 10)
@@ -94,7 +95,7 @@ export function createApp({
     });
   });
 
-  if (production) mountFrontend(app, clientDirectory);
+  if (frontend) mountFrontend(app, clientDirectory);
 
   app.use((request, response) => {
     response.status(404).json({
@@ -123,4 +124,4 @@ export function createApp({
   return app;
 }
 
-export default createApp();
+export default createApp({ frontend: process.env.VERCEL ? false : undefined });

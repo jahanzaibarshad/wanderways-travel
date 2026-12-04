@@ -130,3 +130,7 @@ render.yaml             Optional hosting configuration
 - [Photo sources and licenses](PHOTO-CREDITS.md)
 
 Photography illustrates destinations, not guaranteed weather, accommodation or itinerary inclusions.
+
+## Vercel Services deployment
+
+See [Vercel setup and required private settings](docs/VERCEL.md). Import the repository root as a Services project; the committed configuration routes the frontend and API on one domain. Hosted acceptance remains pending.

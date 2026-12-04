@@ -15,6 +15,16 @@ const options = {
 const app = createApp(options);
 
 describe('Production single-origin hosting', () => {
+  test('Vercel API service works without the separately built client directory', async () => {
+    const apiOnly = createApp({
+      ...options,
+      frontend: false,
+      clientDirectory: clientDirectory + 'missing',
+    });
+    expect((await request(apiOnly).get('/api/bookings/mine')).status).toBe(401);
+    expect((await request(apiOnly).get('/tours')).status).toBe(404);
+    expect((await request(apiOnly).get('/api/health')).status).toBe(503);
+  });
   test('rejects compressed request bodies before decompression', async () => {
     const response = await request(app)
       .post('/api/auth/login')
